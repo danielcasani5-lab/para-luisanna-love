@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Mi Reina Luisanna 🌸🌌</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #ffe6f0;
+    }
+
+    /* Fondo de Galaxia Rosa Claro para todo el sitio */
+    .pink-galaxy-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.8) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 105, 180, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(243, 217, 250, 0.9) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom, #ffd1dc 0%, #ffe6f0 60%, #fff0f5 100%),
+        url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      animation: movePinkNebula 60s linear infinite alternate;
+    }
+
+    @keyframes movePinkNebula {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 300px 600px, -300px -400px, 200px -200px, 0 0, 1000px 500px; }
+    }
+
+    /* ---------------- PANTALLA 1: SORPRESA INICIAL ---------------- */
+    #step-1 {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    .teaser-text {
+      font-size: 32px;
+      font-weight: 900;
+      color: #d63384;
+      text-shadow: 0 0 15px #ffffff, 0 0 25px #ffb3d9;
+      margin-bottom: 35px;
+      line-height: 1.4;
+    }
+
+    .btn-teaser {
+      background: linear-gradient(45deg, #ff66b2, #ff99dd);
+      color: white;
+      border: 2px solid #ffffff;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 102, 178, 0.6);
+      animation: pulseBtn 2s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 102, 178, 0.5); }
+      50% { transform: scale(1.08); box-shadow: 0 0 35px rgba(255, 102, 178, 0.9); }
+      100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 102, 178, 0.5); }
+    }
+
+    /* ---------------- PANTALLA 2: ENTRADA SÚPER LINDA ---------------- */
+    #step-2 {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 900;
+      text-align: center;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .cute-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(15px);
+      border: 3px solid #ffb3d9;
+      border-radius: 35px;
+      padding: 40px 25px;
+      box-shadow: 0 15px 35px rgba(255, 153, 204, 0.4);
+      max-width: 480px;
+      width: 90%;
+      animation: floatCard 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    .cute-title {
+      font-size: 26px;
+      color: #d63384;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .characters-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      font-size: 45px;
+      margin: 15px 0;
+    }
+
+    .btn-enter-world {
+      background: #ff66b2;
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 102, 178, 0.4);
+      margin-top: 20px;
+    }
+
+    /* ---------------- PANTALLA 3: EL MUNDO GIGANTE CON TODO ---------------- */
+    #step-3 {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      padding: 30px 15px 80px 15px;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .header-banner {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #ffb3d9;
+      border-radius: 30px;
+      padding: 25px 20px;
+      box-shadow: 0 10px 25px rgba(255, 153, 204, 0.3);
+      margin-bottom: 25px;
+      backdrop-filter: blur(10px);
+    }
+
+    .banner-title {
+      font-size: 24px;
+      color: #d63384;
+      font-weight: 900;
+    }
+
+    .card-cute {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ffccd5;
+      border-radius: 25px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-cute h2 {
+      font-size: 19px;
+      color: #c2185b;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .letter-box {
+      background: #fff5f8;
+      border-left: 4px solid #ff66b2;
+      padding: 18px;
+      border-radius: 15px;
+      line-height: 1.8;
+      color: #5a3d46;
+      text-align: left;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: #fff;
+      border: 1px solid #ffb3d9;
+      border-radius: 18px;
+      padding: 14px 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .mini-card:active { transform: scale(0.95); }
+
+    .btn-pink {
+      background: #ff66b2;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(255, 102, 178, 0.3);
+    }
+
+    /* Modal / Ventana emergente */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(90, 61, 70, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border: 3px solid #ffb3d9;
+      border-radius: 30px;
+      padding: 25px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    /* Lluvia de flores / iconos galácticos */
+    .floating-item {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 100;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FONDO DE GALAXIA ROSA CLARO -->
+  <div class="pink-galaxy-bg"></div>
+  <div id="star-container"></div>
+
+  <!-- PANTALLA 1: SORPRESA INICIAL -->
+  <div id="step-1">
+    <div class="teaser-text">¿Tú crees que eso era todo? 🤔💖</div>
+    <button class="btn-teaser" onclick="goToStep2()">Toca para ver ✨</button>
+  </div>
+
+  <!-- PANTALLA 2: ENTRADA SÚPER LINDA -->
+  <div id="step-2">
+    <div class="cute-card">
+      <div class="characters-row">
+        <span>🎀</span> <!-- Hello Kitty -->
+        <span>⚜️</span> <!-- Lirios -->
+        <span>🐾</span> <!-- Snoopy -->
+      </div>
+      <div class="cute-title">¡Bienvenida a tu lugar especial! 🌸✨</div>
+      <p style="color: #6c757d; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
+        Un rinconcito estelar creado con una galaxia rosa claro, la dulzura de Hello Kitty, la ternura de Snoopy y la elegancia de los lirios solo para la mujer más hermosa del universo: <b>Luisanna</b>.
+      </p>
+      <button class="btn-enter-world" onclick="goToStep3()">Entrar a mi mundo de amor 💖</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 3: MUNDO COMPLETO -->
+  <div id="step-3">
+    <div class="container">
+
+      <!-- Banner de Bienvenida -->
+      <div class="header-banner">
+        <div style="font-size: 32px; margin-bottom: 5px;">🎀 ⚜️ 🐾</div>
+        <div class="banner-title">¡TE AMO CON TODA MI ALMA, LUISANNA! 💖</div>
+        <p style="color: #888; font-size: 13px; margin-top: 5px;">Este universo galáctico de color rosa fue hecho con cada pedacito de mi corazón solo para ti.</p>
+      </div>
+
+      <!-- Carta Principal -->
+      <div class="card-cute">
+        <h2>📜 Mi Carta De Amor Eterna ⚜️</h2>
+        <div class="letter-box">
+Mi hermosa Luisanna,
+
+Te amo con todo lo que soy. Crear este detalle para ti es solo una pequeñísima forma de demostrarte lo mucho que significas en mi vida. Eres tan delicada, hermosa y especial como un ramo de lirios blancos recién florecidos, y llenas mis días de una alegría tan pura que no la cambiaría por nada en este mundo.
+
+Amo todo de ti: tu sonrisa tierna, tu voz dulce, la manera en que me miras y la paz enorme que me transmites con solo estar a mi lado. Eres mi persona favorita, mi refugio bonito y mi mayor felicidad.
+
+Prometo cuidarte, sacarte una sonrisa todos los días y amarte sin límites hoy, mañana y siempre.
+
+Con todo mi amor,
+Tuyo por siempre 💖
+        </div>
+      </div>
+
+      <!-- Pulsómetro con Snoopy -->
+      <div class="card-cute">
+        <h2>🐾 El Corazón De Snoopy Late Por Ti 💓</h2>
+        <div style="font-size: 55px; cursor: pointer; margin: 10px 0;" onclick="heartBeat()">💖</div>
+        <div id="heart-msg" style="font-size: 13px; color: #d63384; font-style: italic;">¡Toca el corazón para hacerlo latir de amor!</div>
+      </div>
+
+      <!-- Razones de Hello Kitty -->
+      <div class="card-cute">
+        <h2>🎀 Razones Por Las Que Te Amo 🎀</h2>
+        <div id="reason-text" style="font-size: 14px; color: #5a3d46; min-height: 45px; display: flex; align-items: center; justify-content: center; font-style: italic;">
+          Presiona el botón para descubrir una razón...
+        </div>
+        <button class="btn-pink" onclick="nextReason()">Ver otra razón 🌸</button>
+      </div>
+
+      <!-- Sobres Secretos de Lirios -->
+      <div class="card-cute">
+        <h2>⚜️ Cartas Secretas En El Jardín De Lirios ⚜️</h2>
+        <div class="grid-2" id="secret-cards"></div>
+      </div>
+
+      <!-- Generador de Versos -->
+      <div class="card-cute">
+        <h2>✍️ Creador De Poemas Dulces 🐾</h2>
+        <div id="poem-text" style="font-size: 14px; color: #d63384; font-style: italic; min-height: 45px; display: flex; align-items: center; justify-content: center;">
+          "Entre estrellas rosadas y lirios claros, tu amor es mi luz favorita."
+        </div>
+        <button class="btn-pink" onclick="generatePoem()">Generar verso 💖</button>
+      </div>
+
+      <!-- Botón Lluvia Mágica -->
+      <button class="btn-pink" style="width: 100%; padding: 18px; font-size: 16px; border-radius: 30px; background: linear-gradient(45deg, #ff66b2, #ff99dd);" onclick="rainMagic()">
+        🌸 ¡Lluvia Galáctica De Lirios, Hello Kitty y Snoopy! ✨
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Modal Emergente -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3 id="modal-title" style="color: #d63384; margin-bottom: 12px;"></h3>
+      <p id="modal-body" style="color: #5a3d46; font-size: 14px; line-height: 1.6; margin-bottom: 20px;"></p>
+      <button class="btn-pink" onclick="closeModal()">Cerrar con un beso 💋</button>
+    </div>
+  </div>
+
+  <script>
+    // PASO 1 -> PASO 2
+    function goToStep2() {
+      const s1 = document.getElementById('step-1');
+      const s2 = document.getElementById('step-2');
+      s1.style.opacity = '0';
+      setTimeout(() => {
+        s1.style.display = 'none';
+        s2.style.display = 'flex';
+        setTimeout(() => { s2.style.opacity = '1'; }, 50);
+      }, 1200);
+    }
+
+    // PASO 2 -> PASO 3
+    function goToStep3() {
+      const s2 = document.getElementById('step-2');
+      const s3 = document.getElementById('step-3');
+      s2.style.opacity = '0';
+      setTimeout(() => {
+        s2.style.display = 'none';
+        s3.style.display = 'block';
+        setTimeout(() => { s3.style.opacity = '1'; }, 50);
+        rainMagic();
+      }, 1200);
+    }
+
+    // Lluvia de iconos galácticos y tiernos
+    const cuteIcons = ['✨', '🌸', '⚜️', '🎀', '🐾', '💖', '🤍', '🌷', '⭐', '🪐'];
+    function createFloatingItem() {
+      const item = document.createElement('div');
+      item.className = 'floating-item';
+      item.textContent = cuteIcons[Math.floor(Math.random() * cuteIcons.length)];
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(item);
+      setTimeout(() => { item.remove(); }, 6000);
+    }
+    setInterval(createFloatingItem, 400);
+
+    function rainMagic() {
+      for(let i=0; i<30; i++) {
+        setTimeout(createFloatingItem, i * 40);
+      }
+    }
+
+    function heartBeat() {
+      document.getElementById('heart-msg').textContent = "¡Mi corazón late a mil por hora de tanto amor por ti, Luisanna! 💓";
+      rainMagic();
+    }
+
+    // Razones
+    const razones = [
+      "Te amo porque tu sonrisa alegra hasta mi día más difícil.",
+      "Porque eres tan dulce y tierna como Hello Kitty y Snoopy juntos.",
+      "Por la paz hermosa que me das, tan pura como un lirio blanco.",
+      "Porque amo la forma tan bonita en la que me tratas y me cuidas.",
+      "¡Porque eres la reina consentida de todo mi corazón!"
+    ];
+    let rIdx = 0;
+    function nextReason() {
+      document.getElementById('reason-text').textContent = razones[rIdx];
+      rIdx = (rIdx + 1) % razones.length;
+    }
+
+    // Cartas de lirios
+    const secretLetters = [
+      { title: "🎀 Para mi niña linda", text: "Eres lo más hermoso que me ha pasado en la vida. Nunca olvides lo muchísimo que te amo." },
+      { title: "⚜️ Un lirio para ti", text: "Como los lirios más hermosos, tu presencia llena de belleza y perfume dulce todo mi mundo." },
+      { title: "🐾 Abrazo de Snoopy", text: "Imagíname dándote un abrazo súper apretadito y lleno de amor ahora mismo." },
+      { title: "🌷 Eres mi sueño", text: "Tenerte a mi lado es el sueño más bonito hecho realidad. Gracias por ser mi novia." }
+    ];
+
+    const cardsContainer = document.getElementById('secret-cards');
+    secretLetters.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'mini-card';
+      card.innerHTML = `<div style="font-size:20px;">🌸</div><div style="font-size:12px; font-weight:bold; color:#d63384; margin-top:4px;">${item.title}</div>`;
+      card.onclick = () => showModal(item.title, item.text);
+      cardsContainer.appendChild(card);
+    });
+
+    function showModal(title, body) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    // Versos
+    const v1 = ["Entre estrellas rosadas y lirios claros,", "Con la ternura de Hello Kitty y Snoopy,", "Cada mañana al despertar,"];
+    const v2 = [" tu sonrisa es lo más bonito que existe,", " le pido al cielo que te cuide siempre,", " confirmo que te amo más que ayer,"];
+    const v3 = [" mi hermosa Luisanna.", " porque eres mi vida entera.", " mi reina del universo pastel."];
+
+    function generatePoem() {
+      const p = `${v1[Math.floor(Math.random()*v1.length)]} ${v2[Math.floor(Math.random()*v2.length)]} ${v3[Math.floor(Math.random()*v3.length)]}`;
+      document.getElementById('poem-text').textContent = `"${p}"`;
+    }
+  </script>
+</body>
+</html>
